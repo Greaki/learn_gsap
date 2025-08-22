@@ -2,36 +2,15 @@ window.onload = () => {
     // 注册 ScrollTrigger 插件
     gsap.registerPlugin(ScrollTrigger);
     
-    const box = document.querySelector('.box');
-    const hugeText = document.querySelector('.huge-text');
-    
-    // 创建时间轴
-    const tl = gsap.timeline({
+    gsap.to(".huge-text", {
+        ease: 'none',
+        rotationX: 180,
         scrollTrigger: {
             trigger: ".scroll-container",
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-            pin: true,
-            anticipatePin: true
-        }
-    });
-    
-    // 添加翻转动画到时间轴
-    tl.to(hugeText, {
-        rotationX: 180,
-        duration: 1,
-        ease: "power2.inOut"
-    });
-    
-    // 当动画完成后，取消固定并允许继续滚动
-    ScrollTrigger.create({
-        trigger: ".scroll-container",
-        start: "top top",
-        end: () => "+=" + (window.innerHeight * 1.5),
-        onLeave: () => {
-            // 动画完成后取消固定
-            ScrollTrigger.refresh();
-        }
-    });
+            pin: true, // 将 ".scroll-container" 固定在视口中，直到动画结束。
+            start: 'top top', //  定义动画开始的滚动位置，当 boxContainer 的顶部与视口顶部对齐时开始。
+            scrub: 1, // 使动画与滚动同步，值为 1 表示动画的平滑度。
+            markers: true, // 显示滚动触发器的标记，方便调试。
+        },
+    })
 };
